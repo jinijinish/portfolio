@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jinish — Full Stack Developer | White Coffee Luxury Portfolio</title>
+<meta name="description" content="Jinish, Full Stack Developer in Dubai, UAE. React, Next.js, Node.js, Python and Java.">
+<meta property="og:title" content="Jinish — Full Stack Developer">
+<meta property="og:description" content="Scalable web apps & RESTful APIs. Available for immediate joining in Dubai, UAE.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101014;--bg2:#17171d;--tx:#F3EFE8;--mu:#9A968E;--ac:#8B6CFF;--ac2:#E9DFC8;--bd:rgba(243,239,232,.14);color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.7 'DM Sans',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+section{padding:120px 0;position:relative}
+h1,h2,h3,.mono{font-family:'Syne',sans-serif}
+.lbl{display:inline-block;font-size:14px;color:var(--ac);margin-bottom:14px;font-weight:700}
+h2{font-size:clamp(36px,6vw,76px);line-height:1;font-weight:800;letter-spacing:-.03em;margin-bottom:56px}
+h2 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--tx)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 30px;border-radius:999px;font-weight:700;font-size:14px;border:1px solid var(--tx);cursor:pointer;font-family:inherit;transition:.3s;background:transparent;color:var(--tx);will-change:transform}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn:hover{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--ac);z-index:200}
+#cur{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--ac);pointer-events:none;z-index:300;mix-blend-mode:screen;transition:width .25s,height .25s,margin .25s;margin:-7px 0 0 -7px}
+#cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;opacity:.5}
+@media(pointer:coarse){#cur{display:none}}
+nav{position:fixed;top:0;left:0;right:0;z-index:150;padding-top:env(safe-area-inset-top,0px);background:rgba(16,16,20,.8);backdrop-filter:blur(18px);border-bottom:1px solid var(--bd)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.mono{font-size:26px;font-weight:800;letter-spacing:.02em}
+.links{display:flex;gap:32px}
+.links a{color:var(--mu);font-size:14px;font-weight:500;transition:.3s}
+.links a:hover,.links a.on{color:var(--tx)}
+.links a.on::before{content:"● ";color:var(--ac);font-size:9px;vertical-align:middle}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:var(--tx);margin:6px auto}
+#menu{position:fixed;inset:0;z-index:140;background:rgba(16,16,20,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;opacity:0;visibility:hidden;transition:.3s}
+#menu.open{opacity:1;visibility:visible}
+#menu a{font-family:'Syne',sans-serif;font-size:34px;font-weight:700}
+/* hero */
+#home{min-height:100vh;display:flex;align-items:center;padding:140px 0 90px;overflow:hidden}
+.orb{position:absolute;width:46vw;height:46vw;max-width:640px;max-height:640px;right:-8%;top:8%;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--ac),rgba(139,108,255,0) 70%);filter:blur(40px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-8%,10%) scale(1.15)}}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;position:relative}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border:1px solid var(--bd);border-radius:999px;font-size:13px;color:var(--ac2);margin-bottom:30px}
+.dot{width:7px;height:7px;border-radius:50%;background:#22C55E;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}0%{box-shadow:0 0 0 0 rgba(34,197,94,.7)}}
+h1{font-size:clamp(44px,9vw,128px);line-height:.92;font-weight:800;letter-spacing:-.04em}
+h1 span{display:block;overflow:hidden;padding-bottom:.06em}
+h1 span b{display:block;font-weight:800;transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+h1 span:nth-child(2) b{animation-delay:.12s;color:transparent;-webkit-text-stroke:2px var(--tx)}
+h1 span:nth-child(3) b{animation-delay:.24s;color:var(--ac)}
+@keyframes rise{to{transform:none}}
+.sub{font-size:18px;color:var(--mu);max-width:560px;margin:30px 0 14px}
+.meta{font-size:14px;color:var(--ac2);margin-bottom:34px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.code{background:#0A0A0D;border:1px solid var(--bd);border-radius:20px;overflow:hidden;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(-1deg)}}
+.code .tb{display:flex;gap:8px;padding:14px 18px;border-bottom:1px solid var(--bd);align-items:center;font-size:12px;color:var(--mu)}
+.code .tb b{width:10px;height:10px;border-radius:50%}
+pre{padding:22px;font:13px/1.8 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;color:#F3EFE8}
+.k{color:#B9A6FF}.s{color:#8CD4A0}.f{color:#E9DFC8}.c{color:#6F6B64}.v{color:#fff}
+/* marquee */
+.mq{border-block:1px solid var(--bd);overflow:hidden;padding:22px 0;background:var(--bg2)}
+.mq div{display:flex;gap:48px;width:max-content;animation:mq 30s linear infinite;font-family:'Syne',sans-serif;font-size:clamp(28px,4vw,48px);font-weight:700;white-space:nowrap}
+.mq i{font-style:normal;color:var(--ac)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* about */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.two p{color:var(--mu);font-size:17px;line-height:1.85}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat{padding:34px 28px;border:1px solid var(--bd);border-radius:24px;background:var(--bg2);transition:.35s}
+.stat:hover{background:var(--ac);border-color:var(--ac)}
+.stat:hover span{color:#fff}
+.stat b{display:block;font-family:'Syne',sans-serif;font-size:clamp(44px,5vw,68px);line-height:1;font-weight:800;margin-bottom:8px}
+.stat span{color:var(--mu);font-size:14px}
+/* skills */
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.grp{padding:30px;border:1px solid var(--bd);border-radius:24px;background:var(--bg2)}
+.grp h3{font-size:18px;font-weight:700;margin-bottom:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:7px 15px;border-radius:999px;border:1px solid var(--bd);font-size:13px;transition:.25s}
+.tag:hover{background:var(--ac);border-color:var(--ac);color:#fff}
+/* projects */
+.projs{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+.proj{border:1px solid var(--bd);border-radius:28px;background:var(--bg2);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .3s;transform-style:preserve-3d}
+.proj:hover{border-color:var(--ac)}
+.ph{height:150px;display:grid;place-items:center;font-size:52px;background:linear-gradient(135deg,rgba(139,108,255,.35),rgba(139,108,255,0) 70%);transition:.4s}
+.proj:hover .ph{background:var(--ac)}
+.pb{padding:30px;display:flex;flex-direction:column;gap:16px;flex:1}
+.pb h3{font-size:24px;font-weight:700}
+.pb ul{padding-left:18px;color:var(--mu);font-size:14.5px;display:grid;gap:8px;flex:1}
+.pb a.cs{font-weight:700;font-size:14px;color:var(--ac);margin-top:6px}
+.pb a.cs:hover{text-decoration:underline}
+/* timeline */
+.tl{position:relative;padding-left:44px;max-width:900px}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:0;width:2px;background:var(--bd)}
+.tl::after{content:"";position:absolute;left:0;top:8px;width:20px;height:20px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 6px rgba(139,108,255,.25)}
+.card{padding:36px;border:1px solid var(--bd);border-radius:28px;background:var(--bg2)}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.row h3{font-size:26px}
+.badge{font-size:12px;font-weight:700;padding:5px 14px;border-radius:999px;background:var(--ac);color:#fff}
+.sm{color:var(--mu);font-size:14px;margin:8px 0 16px}
+.edu{display:flex;gap:28px;align-items:center;max-width:900px}
+.cap{flex:none;width:76px;height:76px;border-radius:22px;background:var(--ac);display:grid;place-items:center;font-size:32px}
+/* contact */
+.ct{display:grid;gap:12px;margin-top:28px}
+.ct a{display:flex;gap:14px;align-items:center;padding:16px 22px;border:1px solid var(--bd);border-radius:999px;font-size:15px;transition:.3s;word-break:break-all}
+.ct a:hover{background:var(--tx);color:var(--bg)}
+form{padding:36px;display:grid;gap:18px;border:1px solid var(--bd);border-radius:28px;background:var(--bg2)}
+label{font-size:13px;color:var(--ac2);font-weight:700;display:grid;gap:8px}
+input,textarea{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:15px 18px;color:var(--tx);font:inherit;width:100%;transition:.3s}
+input:focus,textarea:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px rgba(139,108,255,.25)}
+textarea{min-height:150px;resize:vertical}
+footer{border-top:1px solid var(--bd);padding:70px 0 35px}
+.ft{display:grid;grid-template-columns:1fr auto 1fr;gap:32px;align-items:center}
+.fl{display:flex;gap:26px;color:var(--mu);font-size:14px;flex-wrap:wrap}.fl a:hover{color:var(--tx)}
+.soc{display:flex;gap:10px;justify-content:flex-end}
+.soc a{width:46px;height:46px;border-radius:50%;border:1px solid var(--bd);display:grid;place-items:center;font-size:13px;font-weight:700;transition:.3s}
+.soc a:hover{background:var(--ac);border-color:var(--ac)}
+.bt{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:48px;padding-top:26px;border-top:1px solid var(--bd);font-size:13px;color:var(--mu)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s;transition-delay:var(--d,0s)}
+.rv.show{opacity:1;transform:none}
+@media(max-width:900px){
+.links,nav .btn{display:none}.burger{display:block}
+.hero,.two,.ft{grid-template-columns:1fr}.code{display:none}
+section{padding:80px 0}.soc{justify-content:flex-start}
+.edu{flex-direction:column;align-items:flex-start}.groups{grid-template-columns:1fr}
+.projs{grid-template-columns:1fr}.tl{padding-left:28px}.tl::before{left:0}.tl::after{left:-9px;width:18px;height:18px}
+.card,form{padding:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}h1 span b{transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="bar"></div><div id="cur"></div>
+<nav aria-label="Main"><div class="wrap">
+<a href="#home" class="mono" aria-label="Home">JINISH</a>
+<div class="links"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+<a href="public/Jinish_D_FullStacks_Dubai.pdf" download class="btn p" style="padding:10px 22px;font-size:13px">Download CV</a>
+<button class="burger" id="bg" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></nav>
+<div id="menu" aria-hidden="true">
+<a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+<a href="public/Jinish_D_FullStacks_Dubai.pdf" download class="btn p">Download CV</a>
+</div>
+
+<main>
+<section id="home"><div class="orb"></div>
+<div class="wrap hero"><div>
+<div class="pill"><span class="dot"></span>Available for immediate joining · Dubai, UAE</div>
+<h1><span><b>EXECUTIVE</b></span><span><b>FULL STACK</b></span><span><b>ARCHITECT</b></span></h1>
+<p class="sub">Crafting high-performance digital products, scalable web apps &amp; secure RESTful APIs with React, Next.js, Node.js, Java &amp; Python.</p>
+<p class="meta">2 Years of Professional Excellence · Dubai, UAE</p>
+<div class="cta"><a href="#projects" class="btn p mag">Explore Portfolio</a><a href="#contact" class="btn mag">Initiate Contact</a></div>
+</div>
+<div class="code" aria-hidden="true"><div class="tb"><b style="background:#8B6CFF"></b><b style="background:#E9DFC8"></b><b style="background:#6F6B64"></b><span style="margin-left:8px">DeveloperConfig.jsx</span></div>
+<pre><span class="k">const</span> <span class="f">Architect</span> = () =&gt; {
+  <span class="k">const</span> <span class="v">expertise</span> = [<span class="s">"React"</span>, <span class="s">"Java"</span>,
+    <span class="s">"Django"</span>, <span class="s">"Node.js"</span>, <span class="s">"Kafka"</span>];
+  <span class="c">// precision engineering &amp; scale</span>
+  <span class="k">return</span> (
+    &lt;<span class="f">EliteEngineer</span> <span class="v">location</span>=<span class="s">"Dubai"</span>
+      <span class="v">available</span>={<span class="k">true</span>}
+      <span class="v">stack</span>={expertise} /&gt;
+  );
+};</pre></div></div></section>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="about"><div class="wrap two">
+<div class="rv"><span class="lbl">About Me</span><h2>Engineered for <em>excellence</em> &amp; scale.</h2>
+<p>Full Stack Developer with 2 years of refined experience building scalable web architectures and robust RESTful APIs using Python, Django, Node.js, Express.js, React.js, and Next.js. Highly skilled in Java, Spring Boot, microservices, Docker, Apache Kafka, JWT authentication, and enterprise-grade SQL/NoSQL databases. I excel in Agile ecosystems, consistently optimizing system performance—such as cutting API response times by 35% and enhancing page load efficiencies by 45%.</p></div>
+<div class="stats">
+<div class="stat rv"><b data-n="2" data-s="+">0</b><span>Years Experience</span></div>
+<div class="stat rv" style="--d:.1s"><b data-n="50" data-s="+">0</b><span>Active Users Served</span></div>
+<div class="stat rv" style="--d:.2s"><b data-n="10" data-s="K+">0</b><span>Monthly Visitors</span></div>
+<div class="stat rv" style="--d:.3s"><b data-n="5" data-s="K+">0</b><span>Daily API Requests</span></div>
+</div></div></section>
+
+<section id="skills"><div class="wrap">
+<div class="rv"><span class="lbl">Expertise</span><h2>Technical <em>arsenal</em></h2></div>
+<div class="groups" id="groups"></div></div></section>
+
+<section id="projects"><div class="wrap">
+<div class="rv"><span class="lbl">Portfolio</span><h2>Featured <em>creations</em></h2></div>
+<div class="projs">
+<article class="proj rv"><div class="ph" aria-hidden="true">📊</div><div class="pb"><h3>Lead Management System</h3>
+<div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">DRF</span><span class="tag">JWT</span><span class="tag">PostgreSQL</span></div>
+<ul><li>Full-stack application supporting 50+ enterprise active users</li><li>Role-based access control (Admin/Staff/Viewer) via secure JWT</li><li>Optimized lead routing, cutting assignment turnaround time by 60%</li><li>Maintained 99.9% uptime with robust data integrity safeguards</li></ul></div></article>
+<article class="proj rv" style="--d:.1s"><div class="ph" aria-hidden="true">📰</div><div class="pb"><h3>Readers Inspiration</h3>
+<div class="tags"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">Socket.io</span></div>
+<ul><li>High-performance editorial platform engineered with SSR/SSG</li><li>Drastically accelerated page load speeds by 45%</li><li>Expanded user session duration by 35% across 10K+ monthly visitors</li><li>Real-time interaction layers scaling to 5,000+ daily API calls</li></ul><a class="cs" href="https://www.readersinspiration.com/" target="_blank" rel="noopener">Access live platform ↗</a></div></article>
+<article class="proj rv" style="--d:.2s"><div class="ph" aria-hidden="true">💼</div><div class="pb"><h3>JobSeekers Job Portal</h3>
+<div class="tags"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">Docker</span><span class="tag">Kafka</span></div>
+<ul><li>Comprehensive multi-portal architecture for candidates, enterprises, and admins</li><li>Unified dashboard ecosystem featuring advanced listing and search mechanisms</li><li>Event-driven messaging pipeline powered by Apache Kafka</li><li>Fully containerized deployment using Docker workflows</li></ul><a class="cs" href="https://indianjobs.shop/" target="_blank" rel="noopener">Access live platform ↗</a></div></article>
+<article class="proj rv"><div class="ph" aria-hidden="true">🤝</div><div class="pb"><h3>Aruvi Foundation Trust</h3><div class="tags"><span class="tag">Corporate Trust</span></div><ul><li>Delivered custom end-to-end digital web presence</li><li>Optimized responsive layouts for luxury client presentation</li></ul><a class="cs" href="https://aruvifoundationtrust.org/" target="_blank" rel="noopener">Access live platform ↗</a></div></article>
+<article class="proj rv" style="--d:.1s"><div class="ph" aria-hidden="true">🌿</div><div class="pb"><h3>Timiraday Spa</h3><div class="tags"><span class="tag">Hospitality UI</span></div><ul><li>Bespoke brand website crafted for high-end hospitality</li><li>Seamless responsive experience across all viewports</li></ul><a class="cs" href="https://www.timiradayspa.in/" target="_blank" rel="noopener">Access live platform ↗</a></div></article>
+<article class="proj rv" style="--d:.2s"><div class="ph" aria-hidden="true">🌐</div><div class="pb"><h3>J3 Website</h3><div class="tags"><span class="tag">Enterprise Web</span></div><ul><li>Turnkey web application solution delivered from scratch</li><li>Polished, lightweight architecture prioritizing speed</li></ul><a class="cs" href="https://j3.viewwebsite.shop/" target="_blank" rel="noopener">Access live platform ↗</a></div></article>
+</div></div></section>
+
+<section id="experience"><div class="wrap">
+<div class="rv"><span class="lbl">Career Path</span><h2>Professional <em>trajectory</em></h2></div>
+<div class="tl rv"><div class="card"><div class="row"><h3>Full Stack Developer</h3><span class="badge">Current Position</span></div>
+<p class="sm">Orangemegasoftware Pvt Ltd · Marthandam, India · Dec 2024 – Present</p>
+<p style="color:var(--mu);margin-bottom:20px;line-height:1.8">Spearheaded the design and delivery of 3 production-grade full-stack ecosystems. Architected secure RESTful endpoints, implemented strict JWT authentication structures, tuned database queries for performance, and executed feature deployments within dynamic Agile/Scrum cycles. Leveraged advanced AI-assisted engineering tools to maximize velocity and code precision.</p>
+<div class="tags"><span class="tag">Django</span><span class="tag">DRF</span><span class="tag">Next.js</span><span class="tag">Node.js</span><span class="tag">Docker</span><span class="tag">Kafka</span></div></div></div></div></section>
+
+<section id="education"><div class="wrap">
+<div class="rv"><span class="lbl">Academic Foundation</span><h2>Educational <em>background</em></h2></div>
+<div class="card edu rv"><div class="cap" aria-hidden="true">🎓</div><div><h3 style="font-size:24px">BSc Computer Science</h3><p class="sm">Scott Christian College, Nagercoil, India</p>
+<div class="tags"><span class="tag">Data Structures</span><span class="tag">Algorithms</span><span class="tag">Database Management</span><span class="tag">Web Architecture</span></div></div></div></div></section>
+
+<section id="contact"><div class="wrap two" style="align-items:start">
+<div class="rv"><span class="lbl">Engagement</span><h2 style="font-size:clamp(34px,5vw,64px)">Let's create something <em>extraordinary.</em></h2>
+<p style="margin-bottom:20px">Currently available for immediate professional joining in Dubai, UAE. Connect to discuss prospective opportunities.</p>
+<div class="pill"><span class="dot"></span>Open to Executive Roles</div>
+<div class="ct">
+<a href="mailto:jinish070@gmail.com">📧 jinish070@gmail.com</a>
+<a href="tel:+971544298684">📱 +971 544298684</a>
+<a href="https://www.linkedin.com/in/jinish-d-574a1a345" target="_blank" rel="noopener">🔗 linkedin.com/in/jinish-d-574a1a345</a>
+<a href="#contact">📍 Dubai, United Arab Emirates</a></div></div>
+<form class="rv" id="f" style="--d:.1s"><label>Full Name<input name="n" required autocomplete="name"></label>
+<label>Email Address<input type="email" name="e" required autocomplete="email"></label>
+<label>Message Content<textarea name="m" required></textarea></label>
+<button class="btn p" type="submit">Transmit Message</button><p id="ok" class="sm" role="status" style="margin:0"></p></form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="ft"><div><span class="mono">JINISH</span><p class="sm" style="margin:6px 0 0">Full Stack Developer · Dubai, UAE</p></div>
+<div class="fl"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+<div class="soc"><a href="https://www.linkedin.com/in/jinish-d-574a1a345" aria-label="LinkedIn" target="_blank" rel="noopener">in</a><a href="https://github.com/" aria-label="GitHub" target="_blank" rel="noopener">Git</a><a href="mailto:jinish070@gmail.com" aria-label="Email">@</a></div></div>
+<div class="bt"><span>© 2026 Jinish. All rights reserved.</span><span>Crafted with White Coffee Luxury Aesthetics</span></div></div></footer>
+
+<script>
+const G={"Languages":["Java","JavaScript","Python","SQL","HTML5","CSS3"],"Frontend":["React.js","Next.js","Tailwind CSS"],"Backend":["Spring Boot","Node.js","Express.js","Django","Django REST Framework"],"Databases":["PostgreSQL","MySQL","MongoDB","Redis"],"Architecture & APIs":["RESTful APIs","Microservices","JWT","RBAC","Socket.io"],"DevOps & Messaging":["Docker","Apache Kafka"],"Testing & Tools":["JUnit","Unit Testing","Integration Testing","Git","GitHub","Agile","Scrum"],"AI Tools":["ChatGPT","Claude","Cursor","Gemini","DeepSeek"]};
+const $=s=>document.querySelectorAll(s);
+document.getElementById('groups').innerHTML=Object.entries(G).map(([k,v],i)=>`<div class="grp rv" style="--d:${i%3*.08}s"><h3>${k.replace('&','&amp;')}</h3><div class="tags">${v.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>`).join('');
+const mq=["React","Next.js","Node.js","Java","Python","Django","Kafka","Docker"].map(t=>`<span>${t}</span><i>✦</i>`).join('');
+document.getElementById('mq').innerHTML=mq+mq;
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{bar.style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('show');const n=e.target.querySelector('[data-n]')||(e.target.dataset.n?e.target:null);if(n){const t=+n.dataset.n,s=n.dataset.s,t0=performance.now();(function f(now){const p=Math.min((now-t0)/1400,1);n.textContent=Math.round(t*(1-Math.pow(1-p,3)))+(p>=1?s:'');if(p<1)requestAnimationFrame(f)})(t0)}io.unobserve(e.target)}),{threshold:.15});
+$('.rv').forEach(el=>io.observe(el));
+const links=[...$('.links a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='education'?'experience':e.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-45% 0px -50% 0px'});
+$('section').forEach(s=>so.observe(s));
+// cursor + magnetic buttons
+const cur=document.getElementById('cur');
+addEventListener('pointermove',e=>{cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;cur.classList.toggle('big',!!e.target.closest('a,button,.proj'))});
+$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+// card tilt
+$('.proj').forEach(c=>{c.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-4px)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
+// mobile menu
+const bg=document.getElementById('bg'),m=document.getElementById('menu');
+const tog=o=>{m.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);m.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':''};
+bg.onclick=()=>tog(!m.classList.contains('open'));
+m.querySelectorAll('a').forEach(a=>a.onclick=()=>tog(false));
+addEventListener('keydown',e=>e.key==='Escape'&&tog(false));
+// form
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);location.href=`mailto:jinish070@gmail.com?subject=${encodeURIComponent('Portfolio message from '+d.get('n'))}&body=${encodeURIComponent(d.get('m')+'\n\n'+d.get('e'))}`;document.getElementById('ok').textContent='Opening email client to dispatch message.'};
+</script>
+</body>
+</html>
