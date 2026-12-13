@@ -33,7 +33,6 @@ export interface ContactSectionProps {
   email?: string;
   phone?: string;
   location?: string;
-  /** WhatsApp number in international format WITHOUT '+' or spaces, e.g. '971544298684' */
   whatsappNumber?: string;
   channels?: ContactChannel[];
   socials?: SocialLink[];
@@ -48,7 +47,6 @@ const LUXE_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const DEFAULT_EMAIL = 'jinish070@gmail.com';
 const DEFAULT_PHONE = '+971 54 429 8684';
 const DEFAULT_LOCATION = 'Dubai, UAE';
-// WhatsApp requires digits only, no '+', no spaces
 const DEFAULT_WHATSAPP = '971544298684';
 
 const DEFAULT_SOCIALS: SocialLink[] = [
@@ -212,10 +210,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       const text = buildWhatsAppMessage(form);
       const url = buildWhatsAppUrl(whatsappDigits, text);
 
-      // Open WhatsApp in a new tab (app on mobile, web on desktop)
       const win = window.open(url, '_blank', 'noopener,noreferrer');
       if (!win) {
-        // Popup blocked — fall back to same-tab navigation
         window.location.href = url;
       }
 
@@ -226,246 +222,262 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
   return (
     <MotionConfig reducedMotion="user">
+      {/*
+        ✅ MOBILE SCROLL FIX
+        - Mobile (< md): the section is exactly one dynamic viewport tall (100dvh) and clips,
+          while the INNER wrapper below is the scroll container (overflow-y-auto).
+          This works even if a parent has `overflow: hidden` or a fixed height.
+        - Desktop (md+): section grows naturally, no inner scroll (unchanged behaviour).
+        - Background layers are `absolute` (not `fixed`) so they never fight with scrolling.
+      */}
       <section
         id="contact"
         aria-label="Contact"
-        className="relative min-h-[100svh] w-full overflow-x-hidden bg-[#2A0708] text-[#F0D5BC] flex flex-col"
+        className="relative w-full h-[100dvh] md:h-auto md:min-h-[100svh] overflow-hidden md:overflow-visible bg-[#2A0708] text-[#F0D5BC]"
       >
-        {/* Cinematic lighting layers */}
+        {/* Cinematic lighting layers (absolute, stay pinned behind the scroller) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_60%_25%,rgba(150,38,42,0.4),rgba(30,6,8,0.95)_70%,#150203_100%)]"
+          className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_60%_25%,rgba(150,38,42,0.4),rgba(30,6,8,0.95)_70%,#150203_100%)]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#D9B48F]/10 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-0 h-40 bg-gradient-to-b from-[#D9B48F]/10 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-[28%] bg-gradient-to-r from-[#0A0102]/70 to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 z-0 w-[28%] bg-gradient-to-r from-[#0A0102]/70 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-[28%] bg-gradient-to-l from-[#0A0102]/70 to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 z-0 w-[28%] bg-gradient-to-l from-[#0A0102]/70 to-transparent"
         />
         {/* Grain */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.04] mix-blend-overlay"
+          className="pointer-events-none absolute inset-0 z-0 opacity-[0.04] mix-blend-overlay"
           style={{
             backgroundImage:
               "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
           }}
         />
 
-        {/* Ghost background title */}
+        {/* ✅ SCROLL CONTAINER (mobile only scrolls; desktop is normal flow) */}
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-[4%] sm:top-[3%] z-0 flex justify-center overflow-hidden px-3"
+          data-lenis-prevent
+          data-scroll-lock-scrollable
+          className="relative z-10 h-full w-full overflow-y-auto overflow-x-hidden overscroll-contain touch-pan-y md:h-auto md:overflow-visible"
+          style={{ WebkitOverflowScrolling: 'touch' }}
         >
+          {/* Ghost background title */}
           <div
-            className="font-serif font-normal uppercase leading-[0.8] tracking-[-0.03em] text-[#F0D5BC] opacity-[0.06] whitespace-nowrap select-none [mask-image:linear-gradient(to_bottom,black_35%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_35%,transparent_100%)]"
-            style={{ fontSize: 'clamp(3rem, 15vw, 170px)' }}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-[2%] sm:top-[3%] z-0 flex justify-center overflow-hidden px-3"
           >
-            {title}
+            <div
+              className="font-serif font-normal uppercase leading-[0.8] tracking-[-0.03em] text-[#F0D5BC] opacity-[0.06] whitespace-nowrap select-none [mask-image:linear-gradient(to_bottom,black_35%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_35%,transparent_100%)]"
+              style={{ fontSize: 'clamp(3rem, 15vw, 170px)' }}
+            >
+              {title}
+            </div>
           </div>
-        </div>
 
-        {/* Header bar */}
-        <header className="relative z-20 mx-auto w-full max-w-7xl shrink-0 px-5 pt-4 sm:px-10 sm:pt-6 lg:px-16 lg:pt-8">
-          <div className="flex items-center justify-between gap-3 border-b border-[#D9B48F]/15 pb-3 sm:pb-4 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.32em] text-[#F0D5BC]/70">
-            <span className="truncate">{eyebrow}</span>
-            <span className="shrink-0 tracking-[0.18em] sm:tracking-[0.3em] text-right text-[#D9B48F]/75">
-              {title} · JINISH D
-            </span>
-          </div>
-        </header>
+          {/* Header bar */}
+          <header className="relative z-20 mx-auto w-full max-w-7xl px-5 pt-4 sm:px-10 sm:pt-6 lg:px-16 lg:pt-8">
+            <div className="flex items-center justify-between gap-3 border-b border-[#D9B48F]/15 pb-3 sm:pb-4 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.32em] text-[#F0D5BC]/70">
+              <span className="truncate">{eyebrow}</span>
+              <span className="shrink-0 tracking-[0.18em] sm:tracking-[0.3em] text-right text-[#D9B48F]/75">
+                {title} · JINISH D
+              </span>
+            </div>
+          </header>
 
-        {/* Main content */}
-        <div className="relative z-10 mx-auto w-full max-w-7xl flex-1 min-h-0 px-5 py-6 sm:px-10 sm:py-8 lg:px-16 lg:py-10">
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12"
-          >
-            {/* LEFT: Intro + channels (5 cols) */}
-            <motion.div variants={itemVariants} className="lg:col-span-5 flex flex-col gap-8">
-              <div className="space-y-4">
-                <h2
-                  className="font-serif font-normal uppercase leading-[0.95] tracking-[-0.02em] text-[#F4E1CC]"
-                  style={{ fontSize: 'clamp(1.75rem, 4.5vw, 3rem)' }}
-                >
-                  Let&rsquo;s build
-                  <br />
-                  something great.
-                </h2>
-                <span className="block h-[1.5px] w-14 sm:w-16 bg-gradient-to-r from-[#D9B48F] to-transparent origin-left" />
-                <p className="text-[12.5px] sm:text-sm leading-[1.7] text-[#F0D5BC]/75 max-w-md">
-                  {intro}
-                </p>
-              </div>
-
-              {/* Contact channels */}
-              <ul className="space-y-3">
-                {resolvedChannels.map((ch) => {
-                  const content = (
-                    <>
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D9B48F]/25 bg-[#D9B48F]/5 text-[#D9B48F]">
-                        {ch.icon}
-                      </span>
-                      <span className="min-w-0 flex flex-col">
-                        <span className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#D9B48F]/60">
-                          {ch.label}
-                        </span>
-                        <span className="truncate text-[12.5px] sm:text-[13px] text-[#F0D5BC]/85">
-                          {ch.value}
-                        </span>
-                      </span>
-                    </>
-                  );
-                  return (
-                    <li key={ch.id}>
-                      {ch.href ? (
-                        <a
-                          href={ch.href}
-                          target={ch.id === 'whatsapp' ? '_blank' : undefined}
-                          rel={ch.id === 'whatsapp' ? 'noopener noreferrer' : undefined}
-                          className="group flex items-center gap-3 rounded-lg px-1 py-1 -mx-1 transition-colors hover:bg-[#D9B48F]/5"
-                        >
-                          {content}
-                        </a>
-                      ) : (
-                        <div className="flex items-center gap-3 px-1 py-1">{content}</div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-
-              {/* Socials */}
-              <div className="space-y-2">
-                <p className="text-[9px] font-semibold uppercase tracking-[0.24em] text-[#D9B48F]/60">
-                  ELSEWHERE
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {socials.map((s) => (
-                    <a
-                      key={s.id}
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-full border border-[#D9B48F]/20 bg-[#D9B48F]/5 px-3 py-1.5 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.18em] text-[#F0D5BC]/80 transition-colors hover:border-[#D9B48F]/50 hover:text-[#F4E1CC]"
-                    >
-                      {s.label}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-
-            {/* RIGHT: Form (7 cols) */}
-            <motion.div variants={itemVariants} className="lg:col-span-7">
-              <form
-                onSubmit={handleSubmit}
-                noValidate
-                className="rounded-xl border border-[#D9B48F]/20 bg-[#0A0102]/40 p-5 sm:p-7 lg:p-8 backdrop-blur-sm"
-              >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
-                  <Field
-                    id="contact-name"
-                    label="Name"
-                    value={form.name}
-                    error={errors.name}
-                    onChange={(v) => updateField('name', v)}
-                    autoComplete="name"
-                  />
-                  <Field
-                    id="contact-email"
-                    label="Email"
-                    type="email"
-                    value={form.email}
-                    error={errors.email}
-                    onChange={(v) => updateField('email', v)}
-                    autoComplete="email"
-                  />
-                  <div className="sm:col-span-2">
-                    <Field
-                      id="contact-subject"
-                      label="Subject"
-                      value={form.subject}
-                      error={errors.subject}
-                      onChange={(v) => updateField('subject', v)}
-                    />
-                  </div>
-                  <div className="sm:col-span-2">
-                    <Field
-                      id="contact-message"
-                      label="Message"
-                      value={form.message}
-                      error={errors.message}
-                      onChange={(v) => updateField('message', v)}
-                      textarea
-                    />
-                  </div>
-                </div>
-
-                <div className="mt-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#F0D5BC]/45">
-                    Opens in WhatsApp · reply within 24h
-                  </p>
-                  <button
-                    type="submit"
-                    className="group inline-flex items-center justify-center gap-2 rounded-full border border-[#D9B48F]/50 bg-[#D9B48F]/10 px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#F4E1CC] transition-all duration-300 hover:border-[#D9B48F] hover:bg-[#D9B48F]/20 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+          {/* Main content */}
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-6 sm:px-10 sm:py-8 lg:px-16 lg:py-10">
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.05 }}
+              className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12"
+            >
+              {/* LEFT: Intro + channels (5 cols) */}
+              <motion.div variants={itemVariants} className="lg:col-span-5 flex flex-col gap-8">
+                <div className="space-y-4">
+                  <h2
+                    className="font-serif font-normal uppercase leading-[0.95] tracking-[-0.02em] text-[#F4E1CC]"
+                    style={{ fontSize: 'clamp(1.75rem, 4.5vw, 3rem)' }}
                   >
-                    <span className="text-[#25D366]">
-                      <WhatsAppIcon />
-                    </span>
-                    SEND VIA WHATSAPP
-                    <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
-                      &rarr;
-                    </span>
-                  </button>
+                    Let&rsquo;s build
+                    <br />
+                    something great.
+                  </h2>
+                  <span className="block h-[1.5px] w-14 sm:w-16 bg-gradient-to-r from-[#D9B48F] to-transparent origin-left" />
+                  <p className="text-[12.5px] sm:text-sm leading-[1.7] text-[#F0D5BC]/75 max-w-md">
+                    {intro}
+                  </p>
                 </div>
 
-                {/* Status region */}
-                <div aria-live="polite" className="min-h-[1.25rem] mt-3">
-                  <AnimatePresence mode="wait">
-                    {status === 'success' && (
-                      <motion.p
-                        key="success"
-                        initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0 }}
-                        className="text-[11px] text-[#D9B48F]"
+                {/* Contact channels */}
+                <ul className="space-y-3">
+                  {resolvedChannels.map((ch) => {
+                    const content = (
+                      <>
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D9B48F]/25 bg-[#D9B48F]/5 text-[#D9B48F]">
+                          {ch.icon}
+                        </span>
+                        <span className="min-w-0 flex flex-col">
+                          <span className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#D9B48F]/60">
+                            {ch.label}
+                          </span>
+                          <span className="truncate text-[12.5px] sm:text-[13px] text-[#F0D5BC]/85">
+                            {ch.value}
+                          </span>
+                        </span>
+                      </>
+                    );
+                    return (
+                      <li key={ch.id}>
+                        {ch.href ? (
+                          <a
+                            href={ch.href}
+                            target={ch.id === 'whatsapp' ? '_blank' : undefined}
+                            rel={ch.id === 'whatsapp' ? 'noopener noreferrer' : undefined}
+                            className="group flex items-center gap-3 rounded-lg px-1 py-1 -mx-1 transition-colors hover:bg-[#D9B48F]/5"
+                          >
+                            {content}
+                          </a>
+                        ) : (
+                          <div className="flex items-center gap-3 px-1 py-1">{content}</div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                {/* Socials */}
+                <div className="space-y-2">
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.24em] text-[#D9B48F]/60">
+                    ELSEWHERE
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {socials.map((s) => (
+                      <a
+                        key={s.id}
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-full border border-[#D9B48F]/20 bg-[#D9B48F]/5 px-3 py-1.5 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.18em] text-[#F0D5BC]/80 transition-colors hover:border-[#D9B48F]/50 hover:text-[#F4E1CC]"
                       >
-                        ✓ WhatsApp opened — finish sending from your app.
-                      </motion.p>
-                    )}
-                    {status === 'error' && (
-                      <motion.p
-                        key="error"
-                        initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0 }}
-                        className="text-[11px] text-[#C77A6B]"
-                      >
-                        Please fill in all fields correctly before sending.
-                      </motion.p>
-                    )}
-                  </AnimatePresence>
+                        {s.label}
+                      </a>
+                    ))}
+                  </div>
                 </div>
-              </form>
+              </motion.div>
+
+              {/* RIGHT: Form (7 cols) */}
+              <motion.div variants={itemVariants} className="lg:col-span-7">
+                <form
+                  onSubmit={handleSubmit}
+                  noValidate
+                  className="rounded-xl border border-[#D9B48F]/20 bg-[#0A0102]/40 p-5 sm:p-7 lg:p-8 backdrop-blur-sm"
+                >
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
+                    <Field
+                      id="contact-name"
+                      label="Name"
+                      value={form.name}
+                      error={errors.name}
+                      onChange={(v) => updateField('name', v)}
+                      autoComplete="name"
+                    />
+                    <Field
+                      id="contact-email"
+                      label="Email"
+                      type="email"
+                      value={form.email}
+                      error={errors.email}
+                      onChange={(v) => updateField('email', v)}
+                      autoComplete="email"
+                    />
+                    <div className="sm:col-span-2">
+                      <Field
+                        id="contact-subject"
+                        label="Subject"
+                        value={form.subject}
+                        error={errors.subject}
+                        onChange={(v) => updateField('subject', v)}
+                      />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <Field
+                        id="contact-message"
+                        label="Message"
+                        value={form.message}
+                        error={errors.message}
+                        onChange={(v) => updateField('message', v)}
+                        textarea
+                      />
+                    </div>
+                  </div>
+
+                  <div className="mt-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-[#F0D5BC]/45">
+                      Opens in WhatsApp · reply within 24h
+                    </p>
+                    <button
+                      type="submit"
+                      className="group inline-flex items-center justify-center gap-2 rounded-full border border-[#D9B48F]/50 bg-[#D9B48F]/10 px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#F4E1CC] transition-all duration-300 hover:border-[#D9B48F] hover:bg-[#D9B48F]/20 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+                    >
+                      <span className="text-[#25D366]">
+                        <WhatsAppIcon />
+                      </span>
+                      SEND VIA WHATSAPP
+                      <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
+                        &rarr;
+                      </span>
+                    </button>
+                  </div>
+
+                  {/* Status region */}
+                  <div aria-live="polite" className="min-h-[1.25rem] mt-3">
+                    <AnimatePresence mode="wait">
+                      {status === 'success' && (
+                        <motion.p
+                          key="success"
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0 }}
+                          className="text-[11px] text-[#D9B48F]"
+                        >
+                          ✓ WhatsApp opened — finish sending from your app.
+                        </motion.p>
+                      )}
+                      {status === 'error' && (
+                        <motion.p
+                          key="error"
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0 }}
+                          className="text-[11px] text-[#C77A6B]"
+                        >
+                          Please fill in all fields correctly before sending.
+                        </motion.p>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </form>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        </div>
+          </div>
 
-        {/* Footer strip — year resolved client-side to avoid prerender error */}
-        <div className="relative z-20 mx-auto w-full max-w-7xl shrink-0 px-5 pb-5 sm:px-10 sm:pb-6 lg:px-16 lg:pb-8">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-[#D9B48F]/10 pt-4 text-[9px] uppercase tracking-[0.22em] text-[#F0D5BC]/40">
-            <span suppressHydrationWarning>© {year ?? ''} Jinish D</span>
-            <span>Dubai, UAE · Available immediately</span>
+          {/* Footer strip (extra bottom padding so nothing hides behind phone UI bars) */}
+          <div className="relative z-20 mx-auto w-full max-w-7xl px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-10 sm:pb-6 lg:px-16 lg:pb-8">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-[#D9B48F]/10 pt-4 text-[9px] uppercase tracking-[0.22em] text-[#F0D5BC]/40">
+              <span suppressHydrationWarning>© {year ?? ''} Jinish D</span>
+              <span>Dubai, UAE · Available immediately</span>
+            </div>
           </div>
         </div>
       </section>
@@ -498,7 +510,7 @@ const Field: React.FC<FieldProps> = ({
 }) => {
   const describedBy = error ? `${id}-error` : undefined;
   const common =
-    'peer w-full bg-transparent border-b outline-none px-0 pt-5 pb-2.5 text-[13px] text-[#F4E1CC] placeholder-transparent transition-colors duration-300';
+    'peer w-full bg-transparent border-b outline-none px-0 pt-5 pb-2.5 text-[16px] sm:text-[13px] text-[#F4E1CC] placeholder-transparent transition-colors duration-300';
 
   return (
     <div className="relative">

@@ -44,7 +44,7 @@ const DEFAULT_SLIDES: HeroSlide[] = [
     disciplines: ['REACT.JS', 'NEXT.JS', 'NODE.JS', 'JAVA / SPRING BOOT'],
     badgeLabel: DEFAULT_BADGE_LABEL,
     ctaLabel: 'VIEW WORK',
-    ctaHref: '/projects',
+    ctaHref: '/portfolio/projects/', 
   },
   {
     id: 'platforms',
@@ -60,7 +60,7 @@ const DEFAULT_SLIDES: HeroSlide[] = [
     disciplines: ['READERS INSPIRATION', 'INDIANJOBS.SHOP', 'LEAD MANAGEMENT', 'KAFKA + DOCKER'],
     badgeLabel: DEFAULT_BADGE_LABEL,
     ctaLabel: 'SEE PROJECTS',
-    ctaHref: '#projects',
+    ctaHref: '/portfolio/projects/', // ✅ Updated for GitHub Pages
   },
   {
     id: 'stack',
@@ -75,7 +75,7 @@ const DEFAULT_SLIDES: HeroSlide[] = [
     disciplines: ['REST APIS', 'MICROSERVICES', 'POSTGRESQL', 'DOCKER / CLOUDFLARE'],
     badgeLabel: DEFAULT_BADGE_LABEL,
     ctaLabel: 'EXPLORE SKILLS',
-    ctaHref: '#skills',
+    ctaHref: '/portfolio/skills/', // ✅ Updated for GitHub Pages
   },
 ];
 
