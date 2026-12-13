@@ -52,7 +52,7 @@ const DEFAULT_SLIDES: HeroSlide[] = [
     topRightLabel: DEFAULT_TOP_RIGHT_LABEL,
     title: 'PROJECTS',
     introPrefix: 'SHIPPED',
-    firstName: '3',
+    firstName: '25+',
     lastName: 'PLATFORMS',
     roleLines: ['10,000+ MONTHLY USERS', '50+ ACTIVE USERS'],
     bio: 'Readers Inspiration, JobSeekers Job Portal and a role-based Lead Management System — live, tested and in production.',

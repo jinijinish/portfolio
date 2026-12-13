@@ -51,7 +51,7 @@ const STATS = [
   { value: '2+', label: 'Years Exp.' },
   { value: '10K+', label: 'Monthly Visitors' },
   { value: '50+', label: 'Daily Users' },
-  { value: '3', label: 'Live Apps' },
+  { value: '25+', label: 'Live Apps' },
 ];
 
 const HIGHLIGHTS = [
