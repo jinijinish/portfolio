@@ -127,7 +127,7 @@ const CVPreviewOverlay: React.FC<{
 
               {/* CV page 1 */}
               <motion.img
-                src="/cv-1.png"
+                src="/portfolio/cv-1.png"
                 alt="CV preview page 1"
                 className="block max-h-[90vh] max-w-[90vw] object-contain"
                 animate={{ opacity: imageIndex === 0 ? 1 : 0 }}
@@ -137,7 +137,7 @@ const CVPreviewOverlay: React.FC<{
 
               {/* CV page 2 — overlaid absolutely to crossfade */}
               <motion.img
-                src="/cv-2.png"
+                src="/portfolio/cv-2.png"
                 alt="CV preview page 2"
                 className="absolute inset-0 h-full w-full object-contain"
                 animate={{ opacity: imageIndex === 1 ? 1 : 0 }}
@@ -332,7 +332,7 @@ export const AboutSection: React.FC = () => {
 
                     <motion.div variants={itemVariants} className="pt-1">
                       <a
-                        href="/Jinish_D_Full_Stack.pdf"
+                        href="/portfolio/Jinish_D_Full_Stack.pdf"
                         onMouseEnter={handleCvEnter}
                         onMouseLeave={handleCvLeave}
                         className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-[#D9B48F]/40 bg-[#D9B48F]/5 px-5 py-2 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.28em] text-[#F4E1CC] backdrop-blur-md transition-colors duration-500 hover:bg-[#D9B48F]/10 hover:border-[#D9B48F]/70"
