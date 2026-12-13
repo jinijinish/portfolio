@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 
 export interface NavItem {
@@ -21,21 +22,40 @@ const DEFAULT_NAV_ITEMS: NavItem[] = [
   { label: 'Contact', href: '/contact' },
 ];
 
+const Logo: React.FC<{ className?: string }> = ({ className }) => (
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 28 28"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+  >
+    <g transform="rotate(-45 14 14)">
+      <rect x="6" y="4" width="16" height="3.2" rx="1" fill="#FF4D4D" />
+      <rect x="4" y="9.5" width="20" height="3.5" rx="1" fill="#E11D2A" />
+      <rect x="5" y="15.5" width="18" height="3.5" rx="1" fill="#B91C1C" />
+      <rect x="7" y="21" width="14" height="3" rx="1" fill="#7F1D1D" />
+    </g>
+  </svg>
+);
+
 export const Header: React.FC<HeaderProps> = ({ navItems = DEFAULT_NAV_ITEMS }) => {
   const router = useRouter();
-  const pathname = usePathname();
+  // Normalize: with trailingSlash:true, pathname can be "/about/"
+  const rawPathname = usePathname();
+  const pathname = (rawPathname || '/').replace(/\/$/, '') || '/';
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [scrolled, setScrolled] = useState<boolean>(false);
   const navRef = useRef<HTMLElement>(null);
   const activeRef = useRef<HTMLAnchorElement>(null);
 
-  // Active index derived from current route
   const currentIndex = Math.max(
     0,
     navItems.findIndex((n) => n.href === pathname)
   );
 
-  // Navigate to a given nav index (clamped)
   const goToIndex = useCallback(
     (idx: number) => {
       const clamped = Math.max(0, Math.min(idx, navItems.length - 1));
@@ -45,23 +65,30 @@ export const Header: React.FC<HeaderProps> = ({ navItems = DEFAULT_NAV_ITEMS }) 
     [navItems, pathname, router]
   );
 
-  /* ----------------------------------------------------------------
-     Scroll detection for premium glass effect
-     ---------------------------------------------------------------- */
+  /* Scroll detection — page scrolls inside an inner container, so
+     listen with capture to catch scroll events from any element. */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const onScroll = (e: Event) => {
+      const t = e.target as HTMLElement | Document | null;
+      const top =
+        t && 'scrollTop' in t && typeof (t as HTMLElement).scrollTop === 'number'
+          ? (t as HTMLElement).scrollTop
+          : window.scrollY;
+      setScrolled(top > 12);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    return () => window.removeEventListener('scroll', onScroll, true);
   }, []);
 
-  /* ----------------------------------------------------------------
-     Desktop: wheel / keyboard horizontal intent → route navigation
-     (touch events removed — mobile uses natural scroll instead)
-     ---------------------------------------------------------------- */
+  /* Reset scrolled state on route change */
+  useEffect(() => {
+    setScrolled(false);
+  }, [pathname]);
+
+  /* Desktop: wheel / keyboard → route navigation */
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (window.innerWidth < 768) return; // skip on mobile
+    if (window.innerWidth < 768) return;
 
     let lock = false;
 
@@ -102,9 +129,7 @@ export const Header: React.FC<HeaderProps> = ({ navItems = DEFAULT_NAV_ITEMS }) 
     };
   }, [currentIndex, goToIndex]);
 
-  /* ----------------------------------------------------------------
-     Desktop: keep active nav item centered in the scrollable rail
-     ---------------------------------------------------------------- */
+  /* Desktop: keep active nav item centered in the rail */
   useEffect(() => {
     if (activeRef.current && navRef.current) {
       const nav = navRef.current;
@@ -114,9 +139,7 @@ export const Header: React.FC<HeaderProps> = ({ navItems = DEFAULT_NAV_ITEMS }) 
     }
   }, [currentIndex, pathname]);
 
-  /* ----------------------------------------------------------------
-     Mobile menu: body lock + escape + resize
-     ---------------------------------------------------------------- */
+  /* Mobile menu: body lock */
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
     return () => {
@@ -124,6 +147,7 @@ export const Header: React.FC<HeaderProps> = ({ navItems = DEFAULT_NAV_ITEMS }) 
     };
   }, [mobileMenuOpen]);
 
+  /* Resize + Escape */
   useEffect(() => {
     const onResize = () => {
       if (window.innerWidth >= 768) setMobileMenuOpen(false);
@@ -139,38 +163,23 @@ export const Header: React.FC<HeaderProps> = ({ navItems = DEFAULT_NAV_ITEMS }) 
     };
   }, []);
 
+  /* Close menu on route change */
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
 
   return (
     <>
-      {/* =========================================================
-          Right Sidebar — Desktop (unchanged, luxury rail)
-          ========================================================= */}
+      {/* ================= Desktop right rail ================= */}
       <aside className="fixed top-0 right-0 z-50 hidden md:flex h-[100dvh] w-[64px] flex-col items-center border-l border-white/[0.05] bg-[#141416]/60 backdrop-blur-xl">
         <div className="flex shrink-0 items-center justify-center pt-6 pb-4 w-full">
-          <a
+          <Link
             href="/"
             aria-label="Home"
             className="group flex items-center justify-center focus:outline-none"
           >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 28 28"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="transition-transform duration-300 group-hover:scale-110"
-            >
-              <g transform="rotate(-45 14 14)">
-                <rect x="6" y="4" width="16" height="3.2" rx="1" fill="#FF4D4D" />
-                <rect x="4" y="9.5" width="20" height="3.5" rx="1" fill="#E11D2A" />
-                <rect x="5" y="15.5" width="18" height="3.5" rx="1" fill="#B91C1C" />
-                <rect x="7" y="21" width="14" height="3" rx="1" fill="#7F1D1D" />
-              </g>
-            </svg>
-          </a>
+            <Logo className="transition-transform duration-300 group-hover:scale-110" />
+          </Link>
         </div>
 
         <div className="flex flex-1 w-full flex-col items-center overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden pb-6">
@@ -182,7 +191,7 @@ export const Header: React.FC<HeaderProps> = ({ navItems = DEFAULT_NAV_ITEMS }) 
             {navItems.map((item: NavItem) => {
               const isActive: boolean = pathname === item.href;
               return (
-                <a
+                <Link
                   key={item.label}
                   href={item.href}
                   ref={isActive ? activeRef : undefined}
@@ -204,20 +213,19 @@ export const Header: React.FC<HeaderProps> = ({ navItems = DEFAULT_NAV_ITEMS }) 
                         : 'bg-transparent scale-0 group-hover:bg-neutral-600 group-hover:scale-100'
                     }`}
                   />
-                </a>
+                </Link>
               );
             })}
           </nav>
         </div>
       </aside>
 
-      {/* =========================================================
-          Mobile — Floating Luxury Pill Header
-          ========================================================= */}
+      {/* ================= Mobile floating header ================= */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 md:hidden transition-all duration-300 ease-out ${
           scrolled ? 'pt-2 px-3' : 'pt-0 px-0'
         }`}
+        style={{ paddingTop: scrolled ? undefined : 'env(safe-area-inset-top, 0px)' }}
       >
         <div
           className={`flex h-12 items-center justify-between transition-all duration-300 ease-out ${
@@ -226,31 +234,18 @@ export const Header: React.FC<HeaderProps> = ({ navItems = DEFAULT_NAV_ITEMS }) 
               : 'border-b border-white/[0.05] bg-[#141416]/90 backdrop-blur-md px-5'
           }`}
         >
-          <a href="/" aria-label="Home" className="focus:outline-none">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 28 28"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <g transform="rotate(-45 14 14)">
-                <rect x="6" y="4" width="16" height="3.2" rx="1" fill="#FF4D4D" />
-                <rect x="4" y="9.5" width="20" height="3.5" rx="1" fill="#E11D2A" />
-                <rect x="5" y="15.5" width="18" height="3.5" rx="1" fill="#B91C1C" />
-                <rect x="7" y="21" width="14" height="3" rx="1" fill="#7F1D1D" />
-              </g>
-            </svg>
-          </a>
+          <Link href="/" aria-label="Home" className="focus:outline-none p-2 -m-2">
+            <Logo />
+          </Link>
 
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle Menu"
             aria-expanded={mobileMenuOpen}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-400 hover:text-white active:scale-95 transition-all duration-200 focus:outline-none"
+            className="inline-flex h-11 w-11 -mr-2 items-center justify-center rounded-lg text-neutral-400 hover:text-white active:scale-95 transition-all duration-200 focus:outline-none"
           >
-            <svg className="h-4 w-4" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+            <svg className="h-5 w-5" stroke="currentColor" fill="none" viewBox="0 0 24 24">
               {mobileMenuOpen ? (
                 <path
                   strokeLinecap="round"
@@ -271,24 +266,18 @@ export const Header: React.FC<HeaderProps> = ({ navItems = DEFAULT_NAV_ITEMS }) 
         </div>
       </header>
 
-      {/* =========================================================
-          Mobile — Fullscreen Luxury Overlay Menu
-          ========================================================= */}
+      {/* ================= Mobile fullscreen menu ================= */}
       <div
         className={`fixed inset-0 z-40 md:hidden transition-all duration-500 ease-out ${
-          mobileMenuOpen
-            ? 'opacity-100 pointer-events-auto'
-            : 'opacity-0 pointer-events-none'
+          mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         aria-hidden={!mobileMenuOpen}
       >
-        {/* Backdrop */}
         <div
           className="absolute inset-0 bg-[#0a0a0c]/95 backdrop-blur-2xl"
           onClick={() => setMobileMenuOpen(false)}
         />
 
-        {/* Menu content */}
         <div
           className={`relative flex h-full flex-col justify-center px-8 pt-16 pb-12 transition-transform duration-500 ease-out ${
             mobileMenuOpen ? 'translate-y-0' : '-translate-y-4'
@@ -300,18 +289,17 @@ export const Header: React.FC<HeaderProps> = ({ navItems = DEFAULT_NAV_ITEMS }) 
             {navItems.map((item: NavItem, idx: number) => {
               const isActive = pathname === item.href;
               return (
-                <a
+                <Link
                   key={item.label}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
                   aria-current={isActive ? 'page' : undefined}
+                  tabIndex={mobileMenuOpen ? 0 : -1}
                   style={{
                     transitionDelay: mobileMenuOpen ? `${idx * 50 + 100}ms` : '0ms',
                   }}
                   className={`group flex items-baseline gap-4 py-3 transition-all duration-500 ${
-                    mobileMenuOpen
-                      ? 'opacity-100 translate-x-0'
-                      : 'opacity-0 -translate-x-4'
+                    mobileMenuOpen ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
                   }`}
                 >
                   <span
@@ -324,9 +312,7 @@ export const Header: React.FC<HeaderProps> = ({ navItems = DEFAULT_NAV_ITEMS }) 
 
                   <span
                     className={`relative text-2xl font-medium uppercase tracking-[0.12em] transition-colors duration-300 ${
-                      isActive
-                        ? 'text-white'
-                        : 'text-neutral-400 group-hover:text-white'
+                      isActive ? 'text-white' : 'text-neutral-400 group-hover:text-white'
                     }`}
                   >
                     {item.label}
@@ -334,7 +320,7 @@ export const Header: React.FC<HeaderProps> = ({ navItems = DEFAULT_NAV_ITEMS }) 
                       <span className="absolute -right-3 top-1/2 -translate-y-1/2 h-1 w-1 rounded-full bg-[#E11D2A]" />
                     )}
                   </span>
-                </a>
+                </Link>
               );
             })}
           </nav>
@@ -343,16 +329,13 @@ export const Header: React.FC<HeaderProps> = ({ navItems = DEFAULT_NAV_ITEMS }) 
 
           <div
             className={`mt-6 flex items-center justify-between transition-all duration-500 ${
-              mobileMenuOpen
-                ? 'opacity-100 translate-y-0 delay-500'
-                : 'opacity-0 translate-y-2'
+              mobileMenuOpen ? 'opacity-100 translate-y-0 delay-500' : 'opacity-0 translate-y-2'
             }`}
           >
+            <span className="text-[10px] uppercase tracking-[0.25em] text-neutral-600">Menu</span>
             <span className="text-[10px] uppercase tracking-[0.25em] text-neutral-600">
-              Menu
-            </span>
-            <span className="text-[10px] uppercase tracking-[0.25em] text-neutral-600">
-              {String(currentIndex + 1).padStart(2, '0')} / {String(navItems.length).padStart(2, '0')}
+              {String(currentIndex + 1).padStart(2, '0')} /{' '}
+              {String(navItems.length).padStart(2, '0')}
             </span>
           </div>
         </div>
